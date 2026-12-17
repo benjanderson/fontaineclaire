@@ -1,0 +1,28 @@
+{{ if not site.Params.disableThemeToggle }}
+<script>
+  const wardTheme = localStorage.getItem('pref-theme');
+  if (wardTheme === 'dark' || (!wardTheme && {{ ne site.Params.defaultTheme "light" }} && ({{ eq site.Params.defaultTheme "dark" }} || window.matchMedia('(prefers-color-scheme: dark)').matches))) {
+    document.body.classList.add('dark');
+  } else if (wardTheme === 'light') {
+    document.body.classList.remove('dark');
+  }
+</script>
+{{ end }}
+<header class="ward-header">
+  <div class="ward-header-inner">
+    <a class="ward-brand" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+    <nav class="ward-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="{{ site.Home.RelPermalink }}#sunday-program">Program</a></li>
+        <li><a href="{{ site.Home.RelPermalink }}#announcements">Announcements</a></li>
+        <li><a href="{{ "posts/" | relURL }}">Archive</a></li>
+        {{ range site.Menus.main }}
+        <li><a href="{{ .URL | relLangURL }}">{{ .Name }}</a></li>
+        {{ end }}
+      </ul>
+    </nav>
+    {{ if not site.Params.disableThemeToggle }}
+    <button id="theme-toggle" class="ward-theme-toggle" type="button" aria-label="Toggle light and dark appearance">Light / dark</button>
+    {{ end }}
+  </div>
+</header>
