@@ -1,4 +1,5 @@
 name = "autumn-oak"
+main = "src/index.js"
 compatibility_date = "2025-07-04"
 
 [build]
@@ -6,4 +7,21 @@ command = "./build.sh"
 
 [assets]
 directory = "./public"
+binding = "ASSETS"
 not_found_handling = "404-page"
+run_worker_first = ["/api/*", "/admin", "/admin/*"]
+
+# Daily deletion of old sign-ups (10:17 UTC).
+[triggers]
+crons = ["17 10 * * *"]
+
+# Sign-ups stay switched off until these are filled in. See README.md.
+[vars]
+TURNSTILE_SITE_KEY = ""
+ACCESS_TEAM_DOMAIN = "" # e.g. "https://your-team.cloudflareaccess.com" (no trailing slash)
+ACCESS_AUD = ""
+
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "autumn-oak"
+# database_id = "paste the id from `npx wrangler d1 create autumn-oak`"

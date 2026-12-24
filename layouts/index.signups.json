@@ -1,0 +1,7 @@
+{{- /* Newest post wins when the same id is announced several weeks in a row. */ -}}
+{{- $all := dict -}}
+{{- range site.RegularPages.ByDate -}}
+  {{- $_ := .Content -}}{{- /* rendering runs the signup shortcode */ -}}
+  {{- with .Store.Get "signups" -}}{{- $all = merge $all . -}}{{- end -}}
+{{- end -}}
+{{- $all | jsonify -}}
