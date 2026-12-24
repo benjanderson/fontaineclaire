@@ -1,1 +1,6 @@
 public/
+bin/
+resources/_gen/
+node_modules/
+.wrangler/
+.dev.vars

@@ -1,5 +1,19 @@
-baseURL = 'https://example.org/'
+# "/" keeps links on whatever domain serves the site. If you set the real
+# domain here (e.g. "https://ward.example.com/"), the RSS feed and sitemap
+# will also contain full URLs.
+baseURL = '/'
 languageCode = 'en-us'
 title = 'Autumn Oak Ward'
 theme = "paper"
 buildFuture = true
+
+# Publishes /signups.json: every volunteer sign-up found in the posts.
+# The Worker reads it to know which sign-ups exist and how many slots each has.
+[outputFormats.signups]
+mediaType = "application/json"
+baseName = "signups"
+isPlainText = true
+notAlternative = true
+
+[outputs]
+home = ["html", "rss", "signups"]
