@@ -17,3 +17,8 @@ notAlternative = true
 
 [outputs]
 home = ["html", "rss", "signups"]
+
+# Ask search engines not to list any page. Don't also block crawlers in
+# robots.txt: they have to load a page to see this.
+[cascade.params]
+robotsNoIndex = true
