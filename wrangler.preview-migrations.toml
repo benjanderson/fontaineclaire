@@ -1,0 +1,8 @@
+# Only used to create tables in the preview database. See README.md.
+name = "autumn-oak"
+compatibility_date = "2025-07-04"
+
+[[d1_databases]]
+binding = "PREVIEW_DB"
+database_name = "autumn-oak-preview"
+database_id = "paste the same id as previews.d1_databases in wrangler.toml"

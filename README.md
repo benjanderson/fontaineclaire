@@ -42,6 +42,28 @@ Until this is done, sign-up forms say they aren't available and `/admin` is clos
 3. **Admin sign-in.** In Cloudflare Zero Trust, add a self-hosted Access application for the site's domain with the path `admin`, and a policy allowing the leaders' email addresses. In `wrangler.toml`, set `ACCESS_TEAM_DOMAIN` to `https://<your-team>.cloudflareaccess.com` and `ACCESS_AUD` to the application's audience (AUD) tag.
 4. Commit and push `wrangler.toml`. These values are not secret; the Turnstile secret key is, so never commit it.
 
+## Testing sign-ups on a preview site
+
+Every branch except `master` gets its own preview site, such as `https://dev-autumn-oak.<account>.workers.dev`. Previews share a test database that is separate from the real one, and their spam check always passes.
+
+One-time setup:
+
+1. Run `npx wrangler d1 create autumn-oak-preview`.
+2. In `wrangler.toml`, uncomment the `[[previews.d1_databases]]` block and paste in the id. Paste the same id into `wrangler.preview-migrations.toml`.
+3. Create the table:
+   ```
+   npx wrangler d1 migrations apply PREVIEW_DB --remote --config wrangler.preview-migrations.toml
+   ```
+4. Commit and push.
+
+To test, make a branch you won't merge, add a sign-up line to a post, and push it. Use made-up names and phone numbers: preview sites are public and old test entries aren't cleaned up. `/admin` stays closed on previews, so list the entries with:
+
+```
+npx wrangler d1 execute PREVIEW_DB --remote --config wrangler.preview-migrations.toml --command "SELECT * FROM signups"
+```
+
+If you add a file to `migrations/`, apply it to both databases.
+
 ## Development
 
 `npm test` tests the Worker against a local database. `hugo server` previews posts, but sign-ups need the Worker.
