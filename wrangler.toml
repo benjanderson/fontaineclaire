@@ -25,3 +25,10 @@ ACCESS_AUD = ""
 # binding = "DB"
 # database_name = "autumn-oak"
 # database_id = "paste the id from `npx wrangler d1 create autumn-oak`"
+
+# Preview builds (non-production branches). Empty values keep sign-ups
+# and /admin switched off there, so previews never touch production.
+[previews.vars]
+TURNSTILE_SITE_KEY = ""
+ACCESS_TEAM_DOMAIN = ""
+ACCESS_AUD = ""
