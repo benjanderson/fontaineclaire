@@ -5,4 +5,4 @@ compatibility_date = "2025-07-04"
 [[d1_databases]]
 binding = "PREVIEW_DB"
 database_name = "autumn-oak-preview"
-database_id = "paste the same id as previews.d1_databases in wrangler.toml"
+database_id = "074987d7-128c-422d-ae0a-33601301a0d4"
